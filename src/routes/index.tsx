@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "TCP543204M Spiral Polisher — OTO" },
       {
         property: "og:description",
-        content: "Medium grit spiral polisher, Ø 12.7 x 0.6 mm on a 204-RA shank.",
+        content: "Fine and Medium grit spiral polishers, Ø 12.7 x 0.6 mm on a 204-RA shank.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

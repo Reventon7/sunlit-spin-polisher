@@ -425,16 +425,14 @@ export function mountPolisherHero(root: HTMLElement): () => void {
       1 - visibleRatio + oy * visibleRatio,
       1,
     ], calm ? 0 : -sec * HEAD_SPIN);
-    ui(s, k);
+    ui(s);
   }
 
-  let lastIdx = 0;
-  const marks = [...q("ph-index").querySelectorAll("b")];
   const c1El = q("ph-c1"),
     c2El = q("ph-c2"),
     p1 = q("ph-p1"),
     p2 = q("ph-p2");
-  function ui(s: number, k: number) {
+  function ui(s: number) {
     const op = (a: number, b: number, c: number, d: number) => smooth(a, b, s) * (1 - smooth(c, d, s));
     const c1 = 1 - smooth(0.04, 0.08, s),
       c2 = op(0.08, 0.12, 0.56, 0.62);
@@ -446,12 +444,6 @@ export function mountPolisherHero(root: HTMLElement): () => void {
     p1.style.transform = `translateY(calc(${portrait ? 0 : -50}% + ${(1 - a) * 18}px))`;
     p2.style.opacity = String(b);
     p2.style.transform = `translateY(calc(${portrait ? 0 : -50}% + ${(1 - b) * 18}px))`;
-    const idx = Math.round(k);
-    if (idx !== lastIdx) {
-      marks[lastIdx]?.classList.remove("on");
-      marks[idx]?.classList.add("on");
-      lastIdx = idx;
-    }
   }
 
   const handoffHeight = () => phoneLandscape ? targetHeight || innerHeight : innerHeight;

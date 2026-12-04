@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
 import { ProductPreview } from "@/components/ProductPreview";
-import { RequestDialog } from "@/components/RequestDialog";
+import { POLISHER_VARIANTS, RequestDialog } from "@/components/RequestDialog";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/products")({
-  head: () => ({ meta: [{ title: "Soft & Hard Spiral Polishers — OTO" }, { name: "description", content: "Explore OTO spiral polishers in Soft and Hard variants." }] }),
+  head: () => ({ meta: [{ title: "Fine & Medium Spiral Polishers — OTO" }, { name: "description", content: "Explore OTO spiral polishers in Fine and Medium variants." }] }),
   component: Products,
 });
 
@@ -21,13 +21,13 @@ function Products() {
         <p className="products-lede">Meet our spiral polishers. Choose your model.</p>
       </div>
       <div className="product-grid">
-        {(["Soft", "Hard"] as const).map((variant) => <article className="product-card" key={variant}>
+        {POLISHER_VARIANTS.map((variant) => <article className="product-card" key={variant}>
           <ProductPreview variant={variant} />
-          <div className="product-details"><div><h2>{variant}</h2><p>{variant === "Soft" ? "Light olive finish" : "Dark charcoal finish"}</p></div>
+          <div className="product-details"><div><h2>{variant}</h2><p>{variant === "Fine" ? "Light olive finish" : "Dark charcoal finish"}</p></div>
           <RequestDialog model={variant} /></div>
         </article>)}
       </div>
     </main>
-    <SiteFooter />
+    <SiteFooter showRequest={false} />
   </div>;
 }

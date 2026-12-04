@@ -31,7 +31,7 @@ export function ProductPreview({ variant }: { variant: PolisherVariant }) {
     return () => { alive = false; cleanup?.(); };
   }, [variant]);
   return <div className={`product-visual ${variant.toLowerCase()}`}>
-    <canvas ref={ref} aria-label={`${variant} spiral polisher, ${variant === "Soft" ? "light olive" : "dark charcoal"} head`} />
-    {unavailable && <p className="preview-unavailable">{variant === "Soft" ? "Light olive" : "Dark charcoal"} spiral polisher</p>}
+    <canvas ref={ref} aria-label={`${variant} spiral polisher, ${variant === "Fine" ? "light olive" : "dark charcoal"} head`} />
+    {unavailable && <p className="preview-unavailable">{variant === "Fine" ? "Light olive" : "Dark charcoal"} spiral polisher</p>}
   </div>;
 }

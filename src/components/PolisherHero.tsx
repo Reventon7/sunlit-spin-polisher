@@ -30,31 +30,10 @@ export function PolisherHero() {
               <Link to="/products">Products</Link>
               <a href="#ph-foot">Contact</a>
             </nav>
-            <div className="ph-index" id="ph-index" aria-hidden="true">
-              <i />
-              <b className="on">01</b>
-              <i />
-              <i />
-              <i />
-              <b>02</b>
-              <i />
-              <i />
-              <i />
-              <b>03</b>
-              <i />
-              <i />
-              <i />
-              <b>04</b>
-              <i />
-              <i />
-              <i />
-              <b>05</b>
-              <i />
-            </div>
             <div className="ph-cap">
               <p id="ph-c1">
                 Meet the TCP543204M spiral polisher <br />
-                Ø 12.7 x 0.6 mm · medium grit · 204-RA shank
+                Ø 12.7 x 0.6 mm · Fine or Medium grit · 204-RA shank
               </p>
               <p id="ph-c2" style={{ opacity: 0 }}>
                 Flexible spiral blades that follow every contour <br />
@@ -62,11 +41,11 @@ export function PolisherHero() {
               </p>
             </div>
             <p className="ph-panel ph-p1" id="ph-p1">
-              Medium grit spiral blades, Ø 12.7 x 0.6 mm, mounted on a 204-RA shank for your
+              Fine or Medium spiral blades, Ø 12.7 x 0.6 mm, mounted on a 204-RA shank for your
               contra-angle
             </p>
             <p className="ph-panel ph-p2" id="ph-p2">
-              Best at 6,000 rpm, up to 15,000 rpm maximum. Available in packs of 10 and 100.
+              Best at 6,000 rpm, max 15,000 rpm. Each pack contains 3 Fine + 3 Medium.
             </p>
             <BackToTop />
           </div>

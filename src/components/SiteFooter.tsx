@@ -6,10 +6,8 @@ import { RequestDialog } from "./RequestDialog";
 const SPECS = [
   ["Diameter", "Ø 12.7 mm"],
   ["Thickness", "0.6 mm"],
-  ["Grit", "Medium"],
-  ["Shank", "204-RA"],
+  ["Grit", "Fine / Medium"],
   ["Speed", "6,000 rpm · max 15,000"],
-  ["Packs", "10 / 100"],
 ] as const;
 
 /** Small spinning spiral mark that echoes the polisher head. */
@@ -31,7 +29,7 @@ function SpiralMark() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ showRequest = true }: { showRequest?: boolean }) {
   return (
     <footer className="ph-foot" id="ph-foot">
       <div className="ph-foot-in">
@@ -52,11 +50,17 @@ export function SiteFooter() {
                 <dd>{v}</dd>
               </div>
             ))}
+            <div>
+              <dt>Packs</dt>
+              <dd>6 polishers <span className="ph-pack-mix">3 Fine + 3 Medium</span></dd>
+            </div>
           </dl>
-          <div className="ph-foot-cta">
-            <p>Request a spiral polisher for contra-angle handpieces.</p>
-            <RequestDialog />
-          </div>
+          {showRequest && (
+            <div className="ph-foot-cta">
+              <p>Request a spiral polisher for contra-angle handpieces.</p>
+              <RequestDialog />
+            </div>
+          )}
         </div>
 
         <Logo className="ph-foot-logo" />
