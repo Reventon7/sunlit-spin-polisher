@@ -2,8 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-export const POLISHER_VARIANTS = ["Fine", "Medium"] as const;
-export type PolisherVariant = (typeof POLISHER_VARIANTS)[number];
+import { POLISHER_VARIANTS, type PolisherVariant } from "@/lib/polisher-details";
 
 // Delivery remains disabled until a request destination is supplied.
 export function RequestDialog({ model }: { model?: PolisherVariant }) {

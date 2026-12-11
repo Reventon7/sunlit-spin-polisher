@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { BackToTop } from "./BackToTop";
 import { SiteFooter } from "@/components/SiteFooter";
+import { POLISHER_DETAILS } from "@/lib/polisher-details";
 
 export function PolisherHero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,20 +33,21 @@ export function PolisherHero() {
             </nav>
             <div className="ph-cap">
               <p id="ph-c1">
-                Meet the TCP543204M spiral polisher <br />
-                Ø 12.7 x 0.6 mm · Fine or Medium grit · 204-RA shank
+                Diamond spiral polishing discs for composite <br />
+                Medium for pre-polishing · Fine for high gloss
               </p>
               <p id="ph-c2" style={{ opacity: 0 }}>
-                Flexible spiral blades that follow every contour <br />
-                for a smooth, even finish
+                Flexible spiral fins reach into <br />
+                embrasures and contact points
               </p>
             </div>
             <p className="ph-panel ph-p1" id="ph-p1">
-              Fine or Medium spiral blades, Ø 12.7 x 0.6 mm, mounted on a 204-RA shank for your
-              contra-angle
+              <strong>Fine · Final polishing</strong>
+              {POLISHER_DETAILS.Fine.hero}
             </p>
             <p className="ph-panel ph-p2" id="ph-p2">
-              Best at 6,000 rpm, max 15,000 rpm. Each pack contains 3 Fine + 3 Medium.
+              <strong>Medium · Pre-polishing</strong>
+              {POLISHER_DETAILS.Medium.hero}
             </p>
             <BackToTop />
           </div>

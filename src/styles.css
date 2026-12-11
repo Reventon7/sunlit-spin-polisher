@@ -295,6 +295,11 @@ body {
 .ph-p1 {
   left: calc(84 * var(--u));
 }
+.ph-panel strong {
+  display: block;
+  margin-bottom: .4em;
+  font: 600 .65em / 1.3 var(--font-mono);
+}
 .ph-p2 {
   right: calc(84 * var(--u));
   text-align: right;
@@ -666,10 +671,46 @@ html::-webkit-scrollbar { display: none; }
 .product-visual.medium { background: radial-gradient(ellipse at 50% 32%, #e2e7e0, #9cafa7); }
 .product-visual canvas { display: block; width: 100%; height: 100%; }
 .preview-unavailable { position: absolute; top: 50%; width: 100%; text-align: center; }
-.product-details { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #17201b33; }
+.product-details { padding: 28px 0; display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 20px; border-bottom: 1px solid #17201b33; }
 .product-details h2 { font: 48px / 1.1 var(--font-display); text-transform: uppercase; margin: 8px 0; }
 .product-details p { font-size: 12px; }
 .product-details .ph-btn { font-size: 14px; padding: 14px 20px; white-space: nowrap; }
+.product-details .product-purpose { font-size: 15px; font-weight: 700; }
+.product-benefits {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding-inline-start: 1.15em;
+  list-style: disc;
+  font: 14px / 1.5 var(--font-logo);
+}
+.product-applications { margin-top: clamp(48px, 7vw, 96px); }
+.product-applications h2 {
+  margin-bottom: 20px;
+  font: 400 clamp(36px, 5vw, 64px) / 1.05 var(--font-display);
+  text-transform: uppercase;
+}
+.product-applications ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.product-applications li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #fafbf8;
+  border-radius: 12px;
+}
+.product-applications img { width: clamp(66px, 8vw, 92px); height: auto; flex-shrink: 0; border-radius: 7px; }
+.product-applications h3 { font: 600 15px / 1.3 var(--font-logo); }
+@media (max-width: 900px) {
+  .product-applications ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .product-applications ul { grid-template-columns: 1fr; }
+}
 .products-page .ph-foot { margin-top: 0; border-radius: 0; }
 .products-page .ph-foot-in { transform: none; opacity: 1; }
 .request-dialog { width: calc(100% - 32px); max-width: 680px; padding: clamp(24px, 5vw, 36px); background: #fafbf8; color: #17201b; border: 1px solid #dfe3dc; border-radius: 20px; max-height: 90svh; overflow-y: auto; }

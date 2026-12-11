@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { PolisherVariant } from "./RequestDialog";
+import type { PolisherVariant } from "@/lib/polisher-details";
 
 export function ProductPreview({ variant }: { variant: PolisherVariant }) {
   const ref = useRef<HTMLCanvasElement>(null);

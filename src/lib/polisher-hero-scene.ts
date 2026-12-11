@@ -292,8 +292,9 @@ export function mountPolisherHero(root: HTMLElement): () => void {
       c1 = layout[i + 1]!.c,
       head = c0 + (c1 - c0) * ease(f);
     const sink = ease(smooth(span + 0.015, span + 0.105, s)) * 6;
+    const mediumMix = smooth(0.88, 0.94, s);
     const grow = ease(smooth(span + 0.08, span + 0.22, s)),
-      side = smooth(0.76, 0.82, s) - 2 * smooth(0.88, 0.94, s);
+      side = smooth(0.76, 0.82, s) - 2 * mediumMix;
     // the model shares this context, so restore our own state every frame
     gl.viewport(0, 0, cv.width, cv.height);
     gl.activeTexture(gl.TEXTURE0);
@@ -424,22 +425,22 @@ export function mountPolisherHero(root: HTMLElement): () => void {
       ox,
       1 - visibleRatio + oy * visibleRatio,
       1,
-    ], calm ? 0 : -sec * HEAD_SPIN);
-    ui(s);
+    ], calm ? 0 : -sec * HEAD_SPIN, mediumMix);
+    ui(s, mediumMix);
   }
 
   const c1El = q("ph-c1"),
     c2El = q("ph-c2"),
     p1 = q("ph-p1"),
     p2 = q("ph-p2");
-  function ui(s: number) {
+  function ui(s: number, mediumMix: number) {
     const op = (a: number, b: number, c: number, d: number) => smooth(a, b, s) * (1 - smooth(c, d, s));
     const c1 = 1 - smooth(0.04, 0.08, s),
       c2 = op(0.08, 0.12, 0.56, 0.62);
     c1El.style.opacity = String(c1);
     c2El.style.opacity = String(c2);
     const a = op(0.72, 0.77, 0.84, 0.88),
-      b = op(0.9, 0.95, 1.1, 1.2);
+      b = op(0.9, 0.95, 1.1, 1.2) * mediumMix;
     p1.style.opacity = String(a);
     p1.style.transform = `translateY(calc(${portrait ? 0 : -50}% + ${(1 - a) * 18}px))`;
     p2.style.opacity = String(b);

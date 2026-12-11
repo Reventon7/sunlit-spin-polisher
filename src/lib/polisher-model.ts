@@ -173,8 +173,8 @@ function gritTexture() {
 
 export type PolisherModel = {
   resize(w: number, h: number): void;
-  /** frame: the hero's 3x3 column-major frame matrix; spin: head angle in radians. */
-  render(frame: ArrayLike<number>, spin: number): void;
+  /** frame: the 3x3 column-major matrix; spin: head angle; mediumMix: optional grade blend. */
+  render(frame: ArrayLike<number>, spin: number, mediumMix?: number): void;
   dispose(): void;
 };
 
@@ -209,8 +209,10 @@ export function createPolisherModel(
   scene.add(fill);
 
   const grit = gritTexture();
+  const fineColor = new THREE.Color(RUBBER);
+  const mediumColor = new THREE.Color("#343b37");
   const rubber = new THREE.MeshPhysicalMaterial({
-    color: variant === "Medium" ? "#343b37" : RUBBER,
+    color: variant === "Medium" ? mediumColor : fineColor,
     roughness: 0.9,
     metalness: 0,
     sheen: 0.08,
@@ -257,8 +259,9 @@ export function createPolisherModel(
     resize(w, h) {
       renderer.setSize(w, h, false);
     },
-    render(m, spin) {
+    render(m, spin, mediumMix) {
       head.rotation.y = spin;
+      if (mediumMix !== undefined) rubber.color.copy(fineColor).lerp(mediumColor, mediumMix);
       affine.set(m[0]! * 0.5, m[3]! * 0.5, 0, m[6]!, m[1]! * 0.5, m[4]! * 0.5, 0, m[7]!, 0, 0, 1, 0, 0, 0, 0, 1);
       camera.projectionMatrix.multiplyMatrices(affine, base);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
