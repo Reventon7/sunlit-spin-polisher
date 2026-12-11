@@ -17,7 +17,12 @@ function Products() {
       <nav aria-label="Main"><Link to="/products" aria-current="page">Products</Link><a href="#ph-foot">Contact</a></nav>
     </header>
     <main className="products-main">
-      <div className="products-intro"><p className="eyebrow">THE OTO COLLECTION / 01—02</p>
+      <div className="products-intro">
+        <nav className="products-breadcrumb eyebrow" aria-label="Breadcrumb">
+          <Link to="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Products</span>
+        </nav>
         <h1>Two shades.<br /><span>One brilliant finish.</span></h1>
         <p className="products-lede">Two diamond polishing discs for composite. Flexible spiral fins reach into embrasures and contact points.</p>
       </div>
@@ -26,7 +31,6 @@ function Products() {
           <ProductPreview variant={variant} />
           <div className="product-details">
             <div>
-              <p className="eyebrow">Step {POLISHER_DETAILS[variant].step}</p>
               <h2>{variant}</h2>
               <p className="product-purpose">{POLISHER_DETAILS[variant].title}</p>
               <ul className="product-benefits">

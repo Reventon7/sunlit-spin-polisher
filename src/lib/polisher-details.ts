@@ -3,7 +3,6 @@ export type PolisherVariant = (typeof POLISHER_VARIANTS)[number];
 
 export const POLISHER_DETAILS = {
   Medium: {
-    step: 1,
     title: "Diamond pre-polishing spiral",
     hero: "Smooths surface irregularities and prepares composite for final polishing.",
     benefits: [
@@ -13,7 +12,6 @@ export const POLISHER_DETAILS = {
     ],
   },
   Fine: {
-    step: 2,
     title: "Diamond high-gloss polishing spiral",
     hero: "Brings composite veneers to a high-gloss finish, including at contact areas.",
     benefits: [
@@ -22,7 +20,7 @@ export const POLISHER_DETAILS = {
       "Helps reduce staining and plaque build-up",
     ],
   },
-} satisfies Record<PolisherVariant, { step: number; title: string; hero: string; benefits: string[] }>;
+} satisfies Record<PolisherVariant, { title: string; hero: string; benefits: string[] }>;
 
 export const POLISHER_APPLICATIONS = [
   { image: "composite-veneers", title: "Composite veneers" },
