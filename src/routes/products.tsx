@@ -18,11 +18,6 @@ function Products() {
     </header>
     <main className="products-main">
       <div className="products-intro">
-        <nav className="products-breadcrumb eyebrow" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Products</span>
-        </nav>
         <h1>Two shades.<br /><span>One brilliant finish.</span></h1>
         <p className="products-lede">Two diamond polishing discs for composite. Flexible spiral fins reach into embrasures and contact points.</p>
       </div>
