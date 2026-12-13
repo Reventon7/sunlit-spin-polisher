@@ -4,9 +4,15 @@ import { ProductPreview } from "@/components/ProductPreview";
 import { RequestDialog } from "@/components/RequestDialog";
 import { SiteFooter } from "@/components/SiteFooter";
 import { POLISHER_APPLICATIONS, POLISHER_DETAILS, POLISHER_VARIANTS } from "@/lib/polisher-details";
+import { socialPreview } from "@/lib/social-preview";
+
+const title = "Fine & Medium Spiral Polishers — OTO";
+const description = "Explore OTO spiral polishers in Fine and Medium variants.";
 
 export const Route = createFileRoute("/products")({
-  head: () => ({ meta: [{ title: "Fine & Medium Spiral Polishers — OTO" }, { name: "description", content: "Explore OTO spiral polishers in Fine and Medium variants." }] }),
+  head: () => ({
+    meta: [{ title }, { name: "description", content: description }, ...socialPreview("/products", title, description)],
+  }),
   component: Products,
 });
 
