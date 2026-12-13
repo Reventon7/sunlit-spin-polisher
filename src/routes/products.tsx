@@ -14,7 +14,11 @@ function Products() {
   return <div className="products-page">
     <header className="products-header">
       <Link to="/" aria-label="OTO home"><Logo /></Link>
-      <nav aria-label="Main"><Link to="/products" aria-current="page">Products</Link><a href="#ph-foot">Contact</a></nav>
+      <nav aria-label="Main">
+        <Link to="/">Home</Link>
+        <Link to="/products" aria-current="page">Products</Link>
+        <a href="#ph-foot">Contact</a>
+      </nav>
     </header>
     <main className="products-main">
       <div className="products-intro">
