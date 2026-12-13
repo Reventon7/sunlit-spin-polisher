@@ -1,6 +1,6 @@
 const siteUrl = "https://otopolish.com";
-const imageUrl = `${siteUrl}/oto-social-preview.jpg`;
-const imageAlt = "OTO Spiral Polishers in Fine and Medium";
+const imageUrl = `${siteUrl}/oto-polish-share.png`;
+const imageAlt = "OTO Polish logo";
 
 export function socialPreview(path: "/" | "/products", title: string, description: string) {
   return [
@@ -10,7 +10,7 @@ export function socialPreview(path: "/" | "/products", title: string, descriptio
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: imageUrl },
-    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:type", content: "image/png" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: imageAlt },
