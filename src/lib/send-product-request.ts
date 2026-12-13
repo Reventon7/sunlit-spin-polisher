@@ -3,6 +3,8 @@ import { z } from "zod";
 import { POLISHER_VARIANTS } from "./polisher-details";
 
 const requestMailbox = "info@otopolish.com";
+const cloudflareAccount = "d323ab5614b387a186b5172ce44a1437";
+const destinations = ["rezayat.ha@gmail.com", "nahidi.arash@gmail.com"];
 
 const requestSchema = z.object({
   fullName: z.string().trim().min(1).max(120),
@@ -16,7 +18,7 @@ const requestSchema = z.object({
 export const sendProductRequest = createServerFn({ method: "POST" })
   .validator(requestSchema)
   .handler(async ({ data }) => {
-    const apiKey = process.env["BREVO_API_KEY"];
+    const apiKey = process.env["CLOUDFLARE_EMAIL_API_TOKEN"]?.trim();
     if (!apiKey) return { ok: false };
 
     const textContent = [
@@ -28,30 +30,36 @@ export const sendProductRequest = createServerFn({ method: "POST" })
       "",
       data.notes || "No notes provided.",
     ].join("\n");
-    const escapedText = textContent.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-
     try {
-      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cloudflareAccount}/email/sending/send`, {
         method: "POST",
         headers: {
-          "api-key": apiKey,
+          Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          sender: { name: "OTO Polish", email: requestMailbox },
-          to: [{ email: requestMailbox }],
-          replyTo: { email: data.email },
+          from: { name: "OTO Polish", address: requestMailbox },
+          to: destinations,
+          reply_to: data.email,
           subject: `OTO product request: ${data.model}`,
-          textContent,
-          htmlContent: `<pre style="white-space: pre-wrap">${escapedText}</pre>`,
+          text: textContent,
         }),
         signal: AbortSignal.timeout(10_000),
       });
 
-      if (!response.ok) {
-        console.error("OTO request email provider rejected the request", response.status);
-      }
-      return { ok: response.ok };
+      const result = z.object({
+        success: z.boolean(),
+        errors: z.array(z.object({ code: z.number() })).optional(),
+        result: z.object({
+          delivered: z.array(z.string()).optional(),
+          queued: z.array(z.string()).optional(),
+        }).nullable().optional(),
+      }).safeParse(await response.json());
+      const delivery = result.data?.result;
+      const accepted = new Set([...(delivery?.delivered ?? []), ...(delivery?.queued ?? [])]);
+      const ok = response.ok && result.data?.success === true && destinations.every((address) => accepted.has(address));
+      if (!ok) console.error("OTO Cloudflare email was not accepted for both inboxes", response.status, result.data?.errors?.map(({ code }) => code));
+      return { ok };
     } catch {
       console.error("OTO request email provider could not be reached");
       return { ok: false };
