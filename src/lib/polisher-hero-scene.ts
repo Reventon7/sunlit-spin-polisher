@@ -199,7 +199,7 @@ export function mountPolisherHero(root: HTMLElement): () => void {
   let leftPanelEnd = 0;
   let rightPanelStart = 0;
   let layoutWidth = 0;
-  let scrollPlace: { phase: "hero" | "handoff" | "footer"; fraction: number } | undefined;
+  let scrollPlace: { phase: "hero" | "hold" | "handoff" | "footer"; fraction: number } | undefined;
 
   function measureText() {
     captionHeight = Math.max(c1El.offsetHeight, c2El.offsetHeight);
@@ -262,11 +262,14 @@ export function mountPolisherHero(root: HTMLElement): () => void {
       const footerStart = scrollY + foot.getBoundingClientRect().top;
       const handoffStart = footerStart - handoffHeight();
       const end = document.documentElement.scrollHeight - innerHeight;
+      const heroEnd = scrollY + track.getBoundingClientRect().top + track.offsetHeight * 7 / 8;
       const y = restore.phase === "hero"
         ? restore.fraction * track.offsetHeight * 7 / 8
-        : restore.phase === "handoff"
-          ? handoffStart + restore.fraction * handoffHeight()
-          : footerStart + restore.fraction * Math.max(0, end - footerStart);
+        : restore.phase === "hold"
+          ? heroEnd + restore.fraction * Math.max(0, handoffStart - heroEnd)
+          : restore.phase === "handoff"
+            ? handoffStart + restore.fraction * handoffHeight()
+            : footerStart + restore.fraction * Math.max(0, end - footerStart);
       window.scrollTo({ top: y, behavior: "instant" });
     }
     read();
@@ -452,13 +455,18 @@ export function mountPolisherHero(root: HTMLElement): () => void {
     // Resize owns the old scroll snapshot until it has restored the new width.
     if (layoutWidth !== document.documentElement.clientWidth) return;
     const r = track.getBoundingClientRect();
-    target = clamp(-r.top / (r.height * 7 / 8));
+    const heroLength = r.height * 7 / 8;
+    target = clamp(-r.top / heroLength);
     if (foot) {
       const top = foot.getBoundingClientRect().top;
       const height = handoffHeight();
       const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const holdElapsed = -r.top - heroLength;
+      const holdLength = Math.max(1, holdElapsed + top - height);
       scrollPlace = top >= height
-        ? { phase: "hero", fraction: target }
+        ? target < 1
+          ? { phase: "hero", fraction: target }
+          : { phase: "hold", fraction: clamp(holdElapsed / holdLength) }
         : top > 0
           ? { phase: "handoff", fraction: 1 - top / height }
           : { phase: "footer", fraction: -top / Math.max(1, remaining - top) };
